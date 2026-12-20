@@ -1,0 +1,1412 @@
+{
+  "problem": "PC-001898",
+  "problem_number": 1898,
+  "title": "Exact static-susceptibility structure, non-perturbative Ward bounds, certified L^2(R) benchmarks, and 6,144-row audit for the 1D anharmonic nonlinear electron-phonon model",
+  "claim_type": "partial_result",
+  "which_open_part": "Leaves open first-principles Kohn-Sham matrix elements in 3D hydride crystals, frequency-dependent Eliashberg equations, Coulomb pseudopotentials mu*, nonadiabatic vertex corrections, and material-specific Tc predictions for compressed superhydrides and ambient-pressure PdH/PdD/PdT. Solves and rigorously certifies the single-mode quartic-oscillator static-susceptibility benchmark linked to the Bianco-Errea GW^ph theory (arXiv:2303.02621v2, arXiv:2603.03492v2), plus a complete 6,144-row numerical and physical audit.",
+  "main_results": {
+    "theorem_1_2": {
+      "exact_g0_T0_bare_vs_exact_km05": {
+        "avg_chi1": "1/16",
+        "bare_chi1": "1",
+        "bare_chi_cub": "9/8",
+        "bare_over_avg_chi1": "16",
+        "bare_over_exact_chi_cub": "6",
+        "exact_chi_cub": "3/16"
+      },
+      "exact_identities_verified": true,
+      "g0_certified_by_T": {
+        "0.05": {
+          "chi1_therm_km05": [
+            "0.0000000023",
+            "0.0000000024"
+          ],
+          "chi3_km05": [
+            "0.1250000007",
+            "0.1250000008"
+          ],
+          "chi_both_km05": [
+            "0.3125000020",
+            "0.3125000021"
+          ],
+          "chi_cub_km05": [
+            "0.1875000015",
+            "0.1875000016"
+          ],
+          "chi_cub_kp05": [
+            "3.1875000139",
+            "3.1875000140"
+          ],
+          "chi_x2_diag": [
+            "0.0000000103",
+            "0.0000000104"
+          ],
+          "chi_x2_kubo": [
+            "0.1250000005",
+            "0.1250000006"
+          ],
+          "diag_over_kubo_x2": [
+            "0.00000008",
+            "0.00000009"
+          ],
+          "min_chi1": [
+            "0.0000000041",
+            "0.0000000042"
+          ],
+          "min_chi_cub": [
+            "0.1818181842",
+            "0.1818181843"
+          ],
+          "q": [
+            "1.0000000041",
+            "1.0000000042"
+          ],
+          "t0_gwph_km05": [
+            "0.1874999984",
+            "0.1874999985"
+          ],
+          "t0_missing_frac_km05": [
+            "0.00000001",
+            "0.00000002"
+          ],
+          "t0_missing_km05": [
+            "0.0000000030",
+            "0.0000000031"
+          ]
+        },
+        "0.4": {
+          "chi1_therm_km05": [
+            "0.1096002090",
+            "0.1096002091"
+          ],
+          "chi3_km05": [
+            "0.1615334030",
+            "0.1615334031"
+          ],
+          "chi_both_km05": [
+            "0.4319139332",
+            "0.4319139333"
+          ],
+          "chi_cub_km05": [
+            "0.2845575607",
+            "0.2845575608"
+          ],
+          "chi_cub_kp05": [
+            "3.8211104997",
+            "3.8211104998"
+          ],
+          "chi_x2_diag": [
+            "0.0608890050",
+            "0.0608890051"
+          ],
+          "chi_x2_kubo": [
+            "0.1473563724",
+            "0.1473563725"
+          ],
+          "diag_over_kubo_x2": [
+            "0.41320917",
+            "0.41320918"
+          ],
+          "min_chi1": [
+            "0.1229666015",
+            "0.1229666016"
+          ],
+          "min_chi_cub": [
+            "0.2575274015",
+            "0.2575274016"
+          ],
+          "q": [
+            "1.1788509796",
+            "1.1788509797"
+          ],
+          "t0_gwph_km05": [
+            "0.1384239486",
+            "0.1384239487"
+          ],
+          "t0_missing_frac_km05": [
+            "0.51354675",
+            "0.51354676"
+          ],
+          "t0_missing_km05": [
+            "0.1461336120",
+            "0.1461336121"
+          ]
+        },
+        "1.2": {
+          "chi1_therm_km05": [
+            "1.5294176357",
+            "1.5294176358"
+          ],
+          "chi3_km05": [
+            "0.6348058785",
+            "0.6348058786"
+          ],
+          "chi_both_km05": [
+            "3.2967609672",
+            "3.2967609673"
+          ],
+          "chi_cub_km05": [
+            "2.9795975292",
+            "2.9795975293"
+          ],
+          "chi_cub_kp05": [
+            "10.5915200421",
+            "10.5915200422"
+          ],
+          "chi_x2_diag": [
+            "0.2832254880",
+            "0.2832254881"
+          ],
+          "chi_x2_kubo": [
+            "0.3171634380",
+            "0.3171634381"
+          ],
+          "diag_over_kubo_x2": [
+            "0.89299539",
+            "0.89299540"
+          ],
+          "min_chi1": [
+            "0.2969308882",
+            "0.2969308883"
+          ],
+          "min_chi_cub": [
+            "0.3740733772",
+            "0.3740733773"
+          ],
+          "q": [
+            "2.5373075043",
+            "2.5373075044"
+          ],
+          "t0_gwph_km05": [
+            "0.9403740149",
+            "0.9403740150"
+          ],
+          "t0_missing_frac_km05": [
+            "0.68439562",
+            "0.68439563"
+          ],
+          "t0_missing_km05": [
+            "2.0392235142",
+            "2.0392235143"
+          ]
+        }
+      },
+      "universal_harmonic_floors": {
+        "chi1_T0": "0",
+        "chi1_Tinf_limit": "1/3",
+        "chi_cub_T0": "2/11",
+        "chi_cub_Tinf_limit": "2/5"
+      }
+    },
+    "certified_benchmarks_L2_R": [
+      {
+        "A01_sq_cub_km05": [
+          "0.0576195537",
+          "0.0576195538"
+        ],
+        "E0": [
+          "0.5326427547",
+          "0.5326427548"
+        ],
+        "L_certified_levels": 28,
+        "T": "0.05",
+        "avg_cub_T0_gwph_km05": [
+          "0.1657775906",
+          "0.1657775907"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.8674563313",
+          "0.8674563314"
+        ],
+        "bare_cub_ratio_km05": [
+          "5.246346",
+          "5.246347"
+        ],
+        "chi_both_km05": [
+          "0.2464268279",
+          "0.2464268280"
+        ],
+        "chi_cub_km05": [
+          "0.1653448515",
+          "0.1653448516"
+        ],
+        "chi_x": [
+          "0.7953886536",
+          "0.7953886537"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0000000006",
+          "0.0000000007"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0810819764",
+          "0.0810819765"
+        ],
+        "continuation_steps": 21,
+        "diag_over_kubo_x2_c05": [
+          "0.000000",
+          "0.000001"
+        ],
+        "g": "0.200000",
+        "gap1": [
+          "1.1207932518",
+          "1.1207932519"
+        ],
+        "inv_gap1_sq": [
+          "0.7960658341",
+          "0.7960658342"
+        ],
+        "inv_wS2": [
+          "0.7895355360",
+          "0.7895355361"
+        ],
+        "max_chi_rad_ub": "5.82e-28",
+        "max_residual_ub": "1.01e-15",
+        "s2S": [
+          "0.4442790611",
+          "0.4442790612"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.1657775907",
+          "0.1657775908"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "0.002617",
+          "0.002618"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0000000005",
+          "0.0000000006"
+        ],
+        "sscha_x2_diag_rel_err_c05": null,
+        "sscha_x2_kubo_c05": [
+          "0.0876935266",
+          "0.0876935267"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.081541",
+          "0.081542"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "-0.002618",
+          "-0.002617"
+        ],
+        "wS": [
+          "1.1254187827",
+          "1.1254187828"
+        ],
+        "ward_lb_cub_km05": [
+          "0.0865783347",
+          "0.0865783348"
+        ],
+        "ward_lb_x": [
+          "0.7889587339",
+          "0.7889587340"
+        ],
+        "ward_max_abs_ub": "7.35e-27",
+        "x2_avg": [
+          "0.4458223583",
+          "0.4458223584"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0576195537",
+          "0.0576195538"
+        ],
+        "E0": [
+          "0.5326427547",
+          "0.5326427548"
+        ],
+        "L_certified_levels": 28,
+        "T": "1.2",
+        "avg_cub_T0_gwph_km05": [
+          "0.1097913779",
+          "0.1097913780"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.7140630946",
+          "0.7140630947"
+        ],
+        "bare_cub_ratio_km05": [
+          "1.729636",
+          "1.729637"
+        ],
+        "chi_both_km05": [
+          "0.5473495191",
+          "0.5473495192"
+        ],
+        "chi_cub_km05": [
+          "0.4128399800",
+          "0.4128399801"
+        ],
+        "chi_x": [
+          "0.6810093721",
+          "0.6810093722"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0907244149",
+          "0.0907244150"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.1345095391",
+          "0.1345095392"
+        ],
+        "continuation_steps": 21,
+        "diag_over_kubo_x2_c05": [
+          "0.674483",
+          "0.674484"
+        ],
+        "g": "0.200000",
+        "gap1": [
+          "1.1207932518",
+          "1.1207932519"
+        ],
+        "inv_gap1_sq": [
+          "0.7960658341",
+          "0.7960658342"
+        ],
+        "inv_wS2": [
+          "0.6596678805",
+          "0.6596678806"
+        ],
+        "max_chi_rad_ub": "1.79e-12",
+        "max_residual_ub": "1.01e-15",
+        "s2S": [
+          "0.8598572337",
+          "0.8598572338"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.6781983225",
+          "0.6781983226"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "0.642763",
+          "0.642764"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0789454089",
+          "0.0789454090"
+        ],
+        "sscha_x2_diag_rel_err_c05": [
+          "-0.129833",
+          "-0.129832"
+        ],
+        "sscha_x2_kubo_c05": [
+          "0.1418050497",
+          "0.1418050498"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.054237",
+          "0.054238"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.734058",
+          "0.734059"
+        ],
+        "wS": [
+          "1.2312247318",
+          "1.2312247319"
+        ],
+        "ward_lb_cub_km05": [
+          "0.0703391936",
+          "0.0703391937"
+        ],
+        "ward_lb_x": [
+          "0.6530501243",
+          "0.6530501244"
+        ],
+        "ward_max_abs_ub": "9.49e-14",
+        "x2_avg": [
+          "0.8854600455",
+          "0.8854600456"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0775112003",
+          "0.0775112004"
+        ],
+        "E0": [
+          "0.5709509197",
+          "0.5709509198"
+        ],
+        "L_certified_levels": 28,
+        "T": "0.05",
+        "avg_cub_T0_gwph_km05": [
+          "0.1525842135",
+          "0.1525842136"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.6765328842",
+          "0.6765328843"
+        ],
+        "bare_cub_ratio_km05": [
+          "4.259281",
+          "4.259282"
+        ],
+        "chi_both_km05": [
+          "0.2141182899",
+          "0.2141182900"
+        ],
+        "chi_cub_km05": [
+          "0.1588373282",
+          "0.1588373283"
+        ],
+        "chi_x": [
+          "0.6398209419",
+          "0.6398209420"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0000000000",
+          "0.0000000001"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0552809616",
+          "0.0552809617"
+        ],
+        "continuation_steps": 25,
+        "diag_over_kubo_x2_c05": [
+          "0.000000",
+          "0.000001"
+        ],
+        "g": "0.500000",
+        "gap1": [
+          "1.2487901051",
+          "1.2487901052"
+        ],
+        "inv_gap1_sq": [
+          "0.6412407334",
+          "0.6412407335"
+        ],
+        "inv_wS2": [
+          "0.6273386599",
+          "0.6273386600"
+        ],
+        "max_chi_rad_ub": "6.54e-23",
+        "max_residual_ub": "4.01e-11",
+        "s2S": [
+          "0.3960235662",
+          "0.3960235663"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.1525842135",
+          "0.1525842136"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "-0.039369",
+          "-0.039368"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0000000000",
+          "0.0000000001"
+        ],
+        "sscha_x2_diag_rel_err_c05": null,
+        "sscha_x2_kubo_c05": [
+          "0.0621102233",
+          "0.0621102234"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.123537",
+          "0.123538"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.039368",
+          "0.039369"
+        ],
+        "wS": [
+          "1.2625511274",
+          "1.2625511275"
+        ],
+        "ward_lb_cub_km05": [
+          "0.1002513168",
+          "0.1002513169"
+        ],
+        "ward_lb_x": [
+          "0.6251744390",
+          "0.6251744391"
+        ],
+        "ward_max_abs_ub": "5.71e-21",
+        "x2_avg": [
+          "0.3997023737",
+          "0.3997023738"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0775112003",
+          "0.0775112004"
+        ],
+        "E0": [
+          "0.5709509197",
+          "0.5709509198"
+        ],
+        "L_certified_levels": 28,
+        "T": "1.2",
+        "avg_cub_T0_gwph_km05": [
+          "0.0312113647",
+          "0.0312113648"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.5308950090",
+          "0.5308950091"
+        ],
+        "bare_cub_ratio_km05": [
+          "3.270850",
+          "3.270851"
+        ],
+        "chi_both_km05": [
+          "0.2414022510",
+          "0.2414022511"
+        ],
+        "chi_cub_km05": [
+          "0.1623110104",
+          "0.1623110105"
+        ],
+        "chi_x": [
+          "0.5276745826",
+          "0.5276745827"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0472000673",
+          "0.0472000674"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0790912406",
+          "0.0790912407"
+        ],
+        "continuation_steps": 25,
+        "diag_over_kubo_x2_c05": [
+          "0.596779",
+          "0.596780"
+        ],
+        "g": "0.500000",
+        "gap1": [
+          "1.2487901051",
+          "1.2487901052"
+        ],
+        "inv_gap1_sq": [
+          "0.6412407334",
+          "0.6412407335"
+        ],
+        "inv_wS2": [
+          "0.4996844414",
+          "0.4996844415"
+        ],
+        "max_chi_rad_ub": "6.30e-17",
+        "max_residual_ub": "4.01e-11",
+        "s2S": [
+          "0.6675086876",
+          "0.6675086877"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.2715446438",
+          "0.2715446439"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "0.672989",
+          "0.672990"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0333796220",
+          "0.0333796221"
+        ],
+        "sscha_x2_diag_rel_err_c05": [
+          "-0.292806",
+          "-0.292805"
+        ],
+        "sscha_x2_kubo_c05": [
+          "0.0833859264",
+          "0.0833859265"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.054300",
+          "0.054301"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.807706",
+          "0.807707"
+        ],
+        "wS": [
+          "1.4146600409",
+          "1.4146600410"
+        ],
+        "ward_lb_cub_km05": [
+          "0.0012984267",
+          "0.0012984268"
+        ],
+        "ward_lb_x": [
+          "0.4874214367",
+          "0.4874214368"
+        ],
+        "ward_max_abs_ub": "1.17e-17",
+        "x2_avg": [
+          "0.7010751198",
+          "0.7010751199"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0932515964",
+          "0.0932515965"
+        ],
+        "E0": [
+          "0.6209270298",
+          "0.6209270299"
+        ],
+        "L_certified_levels": 28,
+        "T": "0.05",
+        "avg_cub_T0_gwph_km05": [
+          "0.1403957265",
+          "0.1403957266"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.5180501600",
+          "0.5180501601"
+        ],
+        "bare_cub_ratio_km05": [
+          "3.415699",
+          "3.415700"
+        ],
+        "chi_both_km05": [
+          "0.1887274300",
+          "0.1887274301"
+        ],
+        "chi_cub_km05": [
+          "0.1516673622",
+          "0.1516673623"
+        ],
+        "chi_x": [
+          "0.5046831883",
+          "0.5046831884"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0000000000",
+          "0.0000000001"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0370600678",
+          "0.0370600679"
+        ],
+        "continuation_steps": 28,
+        "diag_over_kubo_x2_c05": [
+          "0.000000",
+          "0.000001"
+        ],
+        "g": "1.00000",
+        "gap1": [
+          "1.4050391343",
+          "1.4050391344"
+        ],
+        "inv_gap1_sq": [
+          "0.5065509783",
+          "0.5065509784"
+        ],
+        "inv_wS2": [
+          "0.4882514725",
+          "0.4882514726"
+        ],
+        "max_chi_rad_ub": "1.43e-14",
+        "max_residual_ub": "7.57e-8",
+        "s2S": [
+          "0.3493749678",
+          "0.3493749679"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.1403957265",
+          "0.1403957266"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "-0.074319",
+          "-0.074318"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0000000000",
+          "0.0000000001"
+        ],
+        "sscha_x2_diag_rel_err_c05": null,
+        "sscha_x2_kubo_c05": [
+          "0.0426457106",
+          "0.0426457107"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.150718",
+          "0.150719"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.074318",
+          "0.074319"
+        ],
+        "wS": [
+          "1.4311271443",
+          "1.4311271444"
+        ],
+        "ward_lb_cub_km05": [
+          "0.1059714971",
+          "0.1059714972"
+        ],
+        "ward_lb_x": [
+          "0.4843739150",
+          "0.4843739151"
+        ],
+        "ward_max_abs_ub": "3.66e-11",
+        "x2_avg": [
+          "0.3548402511",
+          "0.3548402512"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0932515964",
+          "0.0932515965"
+        ],
+        "E0": [
+          "0.6209270298",
+          "0.6209270299"
+        ],
+        "L_certified_levels": 28,
+        "T": "0.4",
+        "avg_cub_T0_gwph_km05": [
+          "0.1265567955",
+          "0.1265567956"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.5061069965",
+          "0.5061069966"
+        ],
+        "bare_cub_ratio_km05": [
+          "3.487000",
+          "3.487001"
+        ],
+        "chi_both_km05": [
+          "0.1833281200",
+          "0.1833281201"
+        ],
+        "chi_cub_km05": [
+          "0.1451410890",
+          "0.1451410891"
+        ],
+        "chi_x": [
+          "0.4958908092",
+          "0.4958908093"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0065047220",
+          "0.0065047221"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0381870310",
+          "0.0381870311"
+        ],
+        "continuation_steps": 28,
+        "diag_over_kubo_x2_c05": [
+          "0.170338",
+          "0.170339"
+        ],
+        "g": "1.00000",
+        "gap1": [
+          "1.4050391343",
+          "1.4050391344"
+        ],
+        "inv_gap1_sq": [
+          "0.5065509783",
+          "0.5065509784"
+        ],
+        "inv_wS2": [
+          "0.4775948870",
+          "0.4775948871"
+        ],
+        "max_chi_rad_ub": "1.40e-14",
+        "max_residual_ub": "7.57e-8",
+        "s2S": [
+          "0.3646082535",
+          "0.3646082536"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.1362570748",
+          "0.1362570749"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "-0.061210",
+          "-0.061209"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0040417830",
+          "0.0040417831"
+        ],
+        "sscha_x2_diag_rel_err_c05": [
+          "-0.378639",
+          "-0.378638"
+        ],
+        "sscha_x2_kubo_c05": [
+          "0.0435337594",
+          "0.0435337595"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.140014",
+          "0.140015"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.128042",
+          "0.128043"
+        ],
+        "wS": [
+          "1.4470054459",
+          "1.4470054460"
+        ],
+        "ward_lb_cub_km05": [
+          "0.0919369370",
+          "0.0919369371"
+        ],
+        "ward_lb_x": [
+          "0.4722445194",
+          "0.4722445195"
+        ],
+        "ward_max_abs_ub": "4.46e-12",
+        "x2_avg": [
+          "0.3725156911",
+          "0.3725156912"
+        ]
+      },
+      {
+        "A01_sq_cub_km05": [
+          "0.0932515964",
+          "0.0932515965"
+        ],
+        "E0": [
+          "0.6209270298",
+          "0.6209270299"
+        ],
+        "L_certified_levels": 28,
+        "T": "1.2",
+        "avg_cub_T0_gwph_km05": [
+          "0.0347108133",
+          "0.0347108134"
+        ],
+        "bare_cub_gwph_km05": [
+          "0.4044897801",
+          "0.4044897802"
+        ],
+        "bare_cub_ratio_km05": [
+          "3.861516",
+          "3.861517"
+        ],
+        "chi_both_km05": [
+          "0.1531481782",
+          "0.1531481783"
+        ],
+        "chi_cub_km05": [
+          "0.1047489337",
+          "0.1047489338"
+        ],
+        "chi_x": [
+          "0.4140292807",
+          "0.4140292808"
+        ],
+        "chi_x2_diag_c05": [
+          "0.0262691971",
+          "0.0262691972"
+        ],
+        "chi_x2_kubo_c05": [
+          "0.0483992445",
+          "0.0483992446"
+        ],
+        "continuation_steps": 28,
+        "diag_over_kubo_x2_c05": [
+          "0.542760",
+          "0.542761"
+        ],
+        "g": "1.00000",
+        "gap1": [
+          "1.4050391343",
+          "1.4050391344"
+        ],
+        "inv_gap1_sq": [
+          "0.5065509783",
+          "0.5065509784"
+        ],
+        "inv_wS2": [
+          "0.3858771347",
+          "0.3858771348"
+        ],
+        "max_chi_rad_ub": "1.68e-14",
+        "max_residual_ub": "7.57e-8",
+        "s2S": [
+          "0.5304994861",
+          "0.5304994862"
+        ],
+        "sscha_cub_kubo_km05": [
+          "0.1417688093",
+          "0.1417688094"
+        ],
+        "sscha_cub_rel_err_km05": [
+          "0.353415",
+          "0.353416"
+        ],
+        "sscha_x2_diag_c05": [
+          "0.0148691661",
+          "0.0148691662"
+        ],
+        "sscha_x2_diag_rel_err_c05": [
+          "-0.433970",
+          "-0.433969"
+        ],
+        "sscha_x2_kubo_c05": [
+          "0.0511769054",
+          "0.0511769055"
+        ],
+        "sscha_x2_kubo_rel_err_c05": [
+          "0.057390",
+          "0.057391"
+        ],
+        "t0_avg_missing_frac_km05": [
+          "0.668628",
+          "0.668629"
+        ],
+        "wS": [
+          "1.6098131750",
+          "1.6098131751"
+        ],
+        "ward_lb_cub_km05": [
+          "0.0087655853",
+          "0.0087655854"
+        ],
+        "ward_lb_x": [
+          "0.3713700147",
+          "0.3713700148"
+        ],
+        "ward_max_abs_ub": "1.63e-12",
+        "x2_avg": [
+          "0.5642440694",
+          "0.5642440695"
+        ]
+      }
+    ],
+    "audit_6_shards": {
+      "box_audit_g0_T12_kp05_exact_h": {
+        "chi_cub_box_shift": "9.974e-05",
+        "chi_lin_box_shift": "1.932e-07",
+        "w39_L14": "39.479203",
+        "w39_L7": "48.613061",
+        "w39_shift": "9.133858"
+      },
+      "destructive_interference_point": {
+        "T": "0.05",
+        "cancel_frac_vs_x03": "0.844024",
+        "chi_multi_cont": "1.48688264e-06",
+        "chi_multi_n480": "1.41018381e-06",
+        "chi_multi_n960": "1.46755468e-06",
+        "g": "5/31",
+        "k": "-1/62",
+        "kx3_03": "-1.16167154e-02",
+        "residual_frac": "0.155976",
+        "sum_03": "-1.56744575e-03",
+        "x_03": "1.00492697e-02"
+      },
+      "extrema": {
+        "0.05": {
+          "max_multi_frac_both": "0.800000",
+          "max_multi_frac_both_at": [
+            0.0,
+            -0.5
+          ],
+          "max_multi_frac_cub": "0.666667",
+          "max_multi_frac_cub_at": [
+            0.0,
+            -0.5
+          ],
+          "min_a01_at": [
+            0.0,
+            -0.5
+          ],
+          "min_a01_cub": "0.031250",
+          "min_chi_cub": "0.151667",
+          "min_chi_cub_at": [
+            1.0,
+            -0.5
+          ]
+        },
+        "0.4": {
+          "max_multi_frac_both": "0.718072",
+          "max_multi_frac_both_at": [
+            0.03226,
+            -0.5
+          ],
+          "max_multi_frac_cub": "0.567665",
+          "max_multi_frac_cub_at": [
+            0.0,
+            -0.5
+          ],
+          "min_a01_at": [
+            0.0,
+            -0.5
+          ],
+          "min_a01_cub": "0.031250",
+          "min_chi_cub": "0.145141",
+          "min_chi_cub_at": [
+            1.0,
+            -0.5
+          ]
+        },
+        "1.2": {
+          "max_multi_frac_both": "0.614405",
+          "max_multi_frac_both_at": [
+            0.48387,
+            -0.5
+          ],
+          "max_multi_frac_cub": "0.431576",
+          "max_multi_frac_cub_at": [
+            0.41935,
+            -0.5
+          ],
+          "min_a01_at": [
+            0.0,
+            -0.5
+          ],
+          "min_a01_cub": "0.031250",
+          "min_chi_cub": "0.104749",
+          "min_chi_cub_at": [
+            1.0,
+            -0.5
+          ]
+        }
+      },
+      "max_parity_a01_diff": "1.164e-13",
+      "max_parity_quad_diff": "2.328e-13",
+      "max_solver_replay_diff": "1.421e-14",
+      "sha256_gz": {
+        "0": "4e325ffe6965ba88234e06b084b5797e0a0f3c6d4bf149feaf194ba15da060fd",
+        "1": "5e44e9232259d23260497745b13cbeac82ac473bbb61e159256ce56d33da7827",
+        "2": "a47a74106dd3469db90f5604da61efc5e927c2a1e2b5ac15fbbd8a01d8bb2b28",
+        "3": "faf5449e05ef407689706969cdda17f7bb3b0d19ab57ba9f921d877f9135ae5b",
+        "4": "9bcb9d6bc53744b516507f17bf401671ba9c6d80c070dd3d8cb9c9b3358de8d6",
+        "5": "3026f55092fb1fa1dcd70b72451e1552b98230fa332778832d212bc69e4bfb50"
+      },
+      "sha256_raw": {
+        "0": "413c14aa43f66afd4e1714f13e11bf214ff822b8df8beb3db620a03ec8c43d70",
+        "1": "fa7e6b0b305528ce5bb7228edc19cb57fd30ca21ac62a78a684669a0ade74d8b",
+        "2": "b6f5597d704af679d934d5b9ea857e779d1c1589a607e0b3d9f9a379a750a1f5",
+        "3": "a394c0f36436a30ef0d94a6a258db9fa36c0ba8c7a3ca606a255fc524fc57252",
+        "4": "4998dcbbb46358f3f24944a20e1b97b9abd5e84b9263a825b0805590c2548c71",
+        "5": "170786d88e8bb66c08e8db4d580d4a36888663e5fdb204fd0dcb83b9860b3212"
+      },
+      "tasks": [
+        {
+          "T": 0.05,
+          "max_abs_a01_err": "3.270e-04",
+          "max_abs_chi_err": "2.736e-04",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "2.731e-04",
+          "max_rel_chi_err": "3.188e-04",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "cubic"
+          ],
+          "max_rel_multi_err": "5.158e-02",
+          "max_rel_multi_loc": [
+            485,
+            5,
+            15,
+            "cubic"
+          ],
+          "n": 480,
+          "task": 0
+        },
+        {
+          "T": 0.05,
+          "max_abs_a01_err": "8.159e-05",
+          "max_abs_chi_err": "6.827e-05",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "6.814e-05",
+          "max_rel_chi_err": "7.951e-05",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "cubic"
+          ],
+          "max_rel_multi_err": "1.300e-02",
+          "max_rel_multi_loc": [
+            485,
+            5,
+            15,
+            "cubic"
+          ],
+          "n": 960,
+          "task": 1
+        },
+        {
+          "T": 0.4,
+          "max_abs_a01_err": "3.270e-04",
+          "max_abs_chi_err": "2.343e-04",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "2.731e-04",
+          "max_rel_chi_err": "2.906e-04",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "cubic"
+          ],
+          "max_rel_multi_err": "4.234e-02",
+          "max_rel_multi_loc": [
+            485,
+            5,
+            15,
+            "cubic"
+          ],
+          "n": 480,
+          "task": 2
+        },
+        {
+          "T": 0.4,
+          "max_abs_a01_err": "8.159e-05",
+          "max_abs_chi_err": "5.845e-05",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "6.814e-05",
+          "max_rel_chi_err": "7.248e-05",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "cubic"
+          ],
+          "max_rel_multi_err": "1.065e-02",
+          "max_rel_multi_loc": [
+            485,
+            5,
+            15,
+            "cubic"
+          ],
+          "n": 960,
+          "task": 3
+        },
+        {
+          "T": 1.2,
+          "max_abs_a01_err": "3.270e-04",
+          "max_abs_chi_err": "4.075e-04",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "2.731e-04",
+          "max_rel_chi_err": "1.883e-04",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "both"
+          ],
+          "max_rel_multi_err": "3.507e-02",
+          "max_rel_multi_loc": [
+            1,
+            1,
+            0,
+            "linear"
+          ],
+          "n": 480,
+          "task": 4
+        },
+        {
+          "T": 1.2,
+          "max_abs_a01_err": "8.159e-05",
+          "max_abs_chi_err": "1.781e-04",
+          "max_abs_chi_loc": [
+            992,
+            0,
+            31,
+            "cubic"
+          ],
+          "max_abs_gap_err": "6.814e-05",
+          "max_rel_chi_err": "4.697e-05",
+          "max_rel_chi_loc": [
+            31,
+            31,
+            0,
+            "both"
+          ],
+          "max_rel_multi_err": "8.685e-03",
+          "max_rel_multi_loc": [
+            1,
+            1,
+            0,
+            "linear"
+          ],
+          "n": 960,
+          "task": 5
+        }
+      ],
+      "total_rows": 6144
+    }
+  },
+  "verified_checks": {
+    "verify_sh_exit": 0,
+    "summary_status": "PASS",
+    "byte_identical_determinism": "PASS",
+    "strict_nondegenerate_outward_intervals": 221,
+    "tamper_tests_rejected": 4,
+    "total_rows_audited": 6144,
+    "max_parity_a01_diff": "1.164e-13",
+    "max_parity_quad_diff": "2.328e-13",
+    "max_solver_replay_diff": "1.421e-14"
+  },
+  "limitations": [
+    "1D single-mode scalar model without crystal-momentum dependence, off-diagonal Bloch matrix elements, or self-consistent DFT Kohn-Sham screening.",
+    "Static zero-frequency susceptibility (Kubo and Matsubara-0) rather than full frequency-dependent Eliashberg gap equations or Tc.",
+    "Benchmark dataset uses finite differences on [-7, 7] with 40 eigenstates, producing L=7 Dirichlet wall distortion at g=0, T=1.2 and destructive-interference error amplification (5.16% at n=480, 1.30% at n=960) at (g,k,T)=(5/31,-1/62,0.05)."
+  ],
+  "references": [
+    {
+      "id": 1,
+      "doi": "10.1088/1361-648x/ac2864",
+      "url": "https://doi.org/10.1088/1361-648x/ac2864",
+      "year": 2022,
+      "note": "Boeri et al., J. Phys.: Condens. Matter 34, 183002"
+    },
+    {
+      "id": 2,
+      "arxiv": "2303.02621v2",
+      "url": "https://arxiv.org/abs/2303.02621v2",
+      "year": 2026,
+      "note": "Bianco & Errea (v1 2023, v2 Mar 2026); Table I, Sec. V Eqs. (63),(66)-(67),(71),(83)-(87), Sec. VI Eqs. (104)-(105), Table II, Table III"
+    },
+    {
+      "id": 3,
+      "arxiv": "2603.03492v2",
+      "url": "https://arxiv.org/abs/2603.03492v2",
+      "year": 2026,
+      "note": "Bianco, Dangic & Errea (LaTeX lists 3 authors; arXiv HTML omits second); Eqs. (1)-(7), Table I"
+    },
+    {
+      "id": 4,
+      "arxiv": "2608.14949",
+      "url": "https://arxiv.org/abs/2608.14949",
+      "year": 2026,
+      "note": "Mishra, Belli, Zurek & Margine; Table I, SM Table S4"
+    },
+    {
+      "id": 5,
+      "doi": "10.1103/q5sl-wtlp",
+      "arxiv": "2609.17433",
+      "url": "https://doi.org/10.1103/q5sl-wtlp",
+      "year": 2026,
+      "note": "Dai & Giustino, Phys. Rev. B 114, 245106"
+    },
+    {
+      "id": 6,
+      "doi": "10.1103/6w1y-jwfm",
+      "arxiv": "2507.06749v2",
+      "url": "https://doi.org/10.1103/6w1y-jwfm",
+      "year": 2026,
+      "note": "Novoa, Belli, Bianco, Contreras-Garcia & Errea, Phys. Rev. B 114, 154512"
+    },
+    {
+      "id": 7,
+      "doi": "10.1103/PhysRevLett.111.177002",
+      "url": "https://doi.org/10.1103/PhysRevLett.111.177002",
+      "year": 2013,
+      "note": "Errea, Calandra & Mauri, PRL 111, 177002"
+    },
+    {
+      "id": 8,
+      "doi": "10.1103/PhysRevB.89.064302",
+      "url": "https://doi.org/10.1103/PhysRevB.89.064302",
+      "year": 2014,
+      "note": "Errea, Calandra & Mauri, PRB 89, 064302"
+    },
+    {
+      "id": 9,
+      "doi": "10.1103/PhysRevB.96.014111",
+      "url": "https://doi.org/10.1103/PhysRevB.96.014111",
+      "year": 2017,
+      "note": "Bianco et al., PRB 96, 014111"
+    },
+    {
+      "id": 10,
+      "doi": "10.1088/1361-648X/ac066b",
+      "url": "https://doi.org/10.1088/1361-648X/ac066b",
+      "year": 2021,
+      "note": "Monacelli et al., J. Phys.: Condens. Matter 33, 363001"
+    },
+    {
+      "id": 11,
+      "doi": "10.1103/PhysRevB.12.905",
+      "url": "https://doi.org/10.1103/PhysRevB.12.905",
+      "year": 1975,
+      "note": "Allen & Dynes, PRB 12, 905-922"
+    },
+    {
+      "id": 12,
+      "doi": "10.1007/BF01391800",
+      "url": "https://doi.org/10.1007/BF01391800",
+      "year": 1973,
+      "note": "Ganguly, Z. Phys. A 265, 433-439"
+    },
+    {
+      "id": 13,
+      "doi": "10.1007/BF01398191",
+      "url": "https://doi.org/10.1007/BF01398191",
+      "year": 1972,
+      "note": "Stritzker & Buckel, Z. Phys. A 257, 1-8"
+    },
+    {
+      "id": 14,
+      "doi": "10.1103/PhysRevB.10.3818",
+      "url": "https://doi.org/10.1103/PhysRevB.10.3818",
+      "year": 1974,
+      "note": "Schirber & Northrup, PRB 10, 3818-3820"
+    },
+    {
+      "id": 15,
+      "doi": "10.1016/0038-1098(84)90251-5",
+      "url": "https://doi.org/10.1016/0038-1098(84)90251-5",
+      "year": 1984,
+      "note": "Schirber, Mintz & Wall, Solid State Commun. 52, 837-838"
+    },
+    {
+      "id": 16,
+      "doi": "10.1016/0022-1236(76)90004-5",
+      "url": "https://doi.org/10.1016/0022-1236(76)90004-5",
+      "year": 1976,
+      "note": "Brascamp & Lieb, J. Funct. Anal. 22, 366-389"
+    },
+    {
+      "id": 17,
+      "doi": "10.1038/s41524-026-01973-7",
+      "url": "https://doi.org/10.1038/s41524-026-01973-7",
+      "year": 2026,
+      "note": "Belli, Zurek & Errea, npj Comput. Mater. 12, 100"
+    },
+    {
+      "id": 18,
+      "doi": "10.1038/s41524-025-01818-9",
+      "url": "https://doi.org/10.1038/s41524-025-01818-9",
+      "year": 2025,
+      "note": "Mishra, Mori & Margine, npj Comput. Mater. 11, 342"
+    }
+  ]
+}
