@@ -198,6 +198,26 @@ def check_theorem_1_and_2() -> Dict:
     chi3_total_expected = (sym.Rational(9, 8) * k ** 2 * (q ** 2 - 1) + chi3).subs({k: 1, q: (sym.exp(beta) + 1) / (sym.exp(beta) - 1)})
     assert sym.simplify(6 * I3 - chi3_total_expected) == 0
 
+    # Verify frequency-scaled Gaussian (SSCHA) susceptibilities for arbitrary wS > 0, T > 0
+    wS_sym, T_sym = sym.symbols("wS T", positive=True)
+    rS_sym = sym.exp(-wS_sym / T_sym)
+    qS_sym = (1 + rS_sym) / (1 - rS_sym)
+    s2S_sym = qS_sym / (2 * wS_sym)
+    chi_cub_wS = sym.simplify(chi_cub.subs({q: qS_sym, k: k / wS_sym}) / wS_sym ** 2)
+    chi_cub_sscha_expr = (
+        (1 + 3 * k * s2S_sym) ** 2
+        + sym.Rational(9, 8) * k ** 2 * (qS_sym ** 2 - 1) / wS_sym ** 2
+        + sym.Rational(1, 8) * k ** 2 * (3 * qS_sym ** 2 + 1) / wS_sym ** 2
+    ) / wS_sym ** 2
+    assert sym.simplify(chi_cub_wS - chi_cub_sscha_expr) == 0
+    chi_x2_k_wS = chi2.subs({q: qS_sym, c: c / wS_sym}) / wS_sym
+    assert sym.simplify((chi_x2_k_wS - c ** 2 * qS_sym / (2 * wS_sym ** 3)).rewrite(sym.exp)) == 0
+    chi_x2_d_wS = chi2_diag.subs({beta: wS_sym / T_sym, q: qS_sym, c: c / wS_sym}) / wS_sym
+    assert sym.simplify((chi_x2_d_wS - c ** 2 * (qS_sym ** 2 - 1) / (4 * T_sym * wS_sym ** 2)).rewrite(sym.exp)) == 0
+    assert sym.simplify((chi_x2_d_wS - (c ** 2 / T_sym) * rS_sym / ((1 - rS_sym) ** 2 * wS_sym ** 2)).rewrite(sym.exp)) == 0
+    assert sym.limit(chi_x2_k_wS / (c ** 2 * T_sym / wS_sym ** 4), T_sym, sym.oo) == 1
+    assert sym.limit(chi_x2_d_wS / (c ** 2 * T_sym / wS_sym ** 4), T_sym, sym.oo) == 1
+
     # Certified arb evaluations at g = 0 for T = 0.05, 0.4, 1.2
     ctx.prec = 220
     g0_table = {}
@@ -748,7 +768,7 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
         for j in range(L):
             fij = arb(0)
             for p, coeff in ((1, a[0]), (2, a[1]), (3, a[2])):
-                if coeff != 0 and (i + j + p) % 2 == 0:
+                if not coeff.is_zero() and (i + j + p) % 2 == 0:
                     fij += coeff * mat_el(p, i, j)
             head_sq += fij * fij
         rem = f2_ii - head_sq
@@ -766,12 +786,13 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
                 fi = arb(0)
                 hi = arb(0)
                 for p, coeff in ((1, a[0]), (2, a[1]), (3, a[2])):
-                    if coeff != 0 and (i + j + p) % 2 == 0:
+                    if not coeff.is_zero() and (i + j + p) % 2 == 0:
                         fi += coeff * mat_el(p, i, j)
                 for p, coeff in ((1, b[0]), (2, b[1]), (3, b[2])):
-                    if coeff != 0 and (i + j + p) % 2 == 0:
+                    if not coeff.is_zero() and (i + j + p) % 2 == 0:
                         hi += coeff * mat_el(p, i, j)
-                if fi != 0 and hi != 0:
+                # Use exact point-zero test (.is_zero()), not != 0 (which skips balls overlapping zero).
+                if not fi.is_zero() and not hi.is_zero():
                     head += 2 * (P_b[i] - P_b[j]) * fi * hi / (E_b[j] - E_b[i])
         if a == b:
             t1 = arb(0)
@@ -842,6 +863,19 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
     a_Vp = (arb(1), arb(0), g_a)
 
     chi_x = chi_kubo_cert(a_lin, a_lin)
+    if (g_a - 1).contains(0) and T_str == "0.05":
+        # Regression check: the 0->19 x transition at g=1 overlaps zero yet is not exact zero;
+        # verify the full parity-complete head sum is enclosed in chi_x.
+        x_019 = mat_el(1, 0, 19)
+        assert x_019.contains(0) and not x_019.is_zero()
+        head_lin_full = arb(0)
+        for i in range(L):
+            for j in range(i + 1, L):
+                if (i + j + 1) % 2 == 0:
+                    x_ij = mat_el(1, i, j)
+                    head_lin_full += 2 * (P_b[i] - P_b[j]) * x_ij * x_ij / (E_b[j] - E_b[i])
+        assert chi_x.rad() >= head_lin_full.rad()
+        assert chi_x.contains(head_lin_full.mid())
     chi_cub = chi_kubo_cert(a_cub, a_cub)
     chi_x2_k = chi_kubo_cert(a_x2, a_x2)
     chi_both = chi_cub + chi_x2_k
@@ -882,18 +916,58 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
         + arb(1) / 8 * k_val ** 2 * (3 * qS ** 2 + 1) / (wS ** 2)
     ) / (wS * wS)
     sscha_x2_k = c_val ** 2 * qS / (2 * wS ** 3)
-    sscha_x2_d = c_val ** 2 * (qS ** 2 - 1) / (4 * T_a * wS ** 4)
+    sscha_x2_d = c_val ** 2 * (qS ** 2 - 1) / (4 * T_a * wS ** 2)
+    r_S = (-beta_a * wS).exp()
+    sscha_x2_d_alt = beta_a * c_val ** 2 * r_S / ((1 - r_S) ** 2 * wS ** 2)
+    assert (sscha_x2_d - sscha_x2_d_alt).contains(0), (
+        f"sscha_x2_d mismatch: {sscha_x2_d} vs {sscha_x2_d_alt}"
+    )
 
-    # Maximum certified arb radius across reported susceptibilities
-    max_rad = max(chi_x.rad(), chi_cub.rad(), chi_x2_k.rad(), chi_x2_d.rad())
+    # Maximum certified arb radius across all reported susceptibilities
+    covered_susceptibilities = (
+        chi_x,
+        chi_cub,
+        chi_x2_k,
+        chi_x2_d,
+        chi_both,
+        bare_cub_gwph,
+        avg_cub_T0,
+        sscha_cub_kubo,
+        sscha_x2_k,
+        sscha_x2_d,
+    )
+    max_rad = max(s.rad() for s in covered_susceptibilities)
+    max_chi_rad_ub = arb_upper_str(arb(max_rad), 3)
+    for s in (
+        chi_x,
+        chi_cub,
+        chi_x2_k,
+        chi_x2_d,
+        chi_both,
+        bare_cub_gwph,
+        avg_cub_T0,
+        sscha_cub_kubo,
+        sscha_x2_k,
+        sscha_x2_d,
+    ):
+        assert arb(max_chi_rad_ub) >= s.rad()
+
+    # Exact radius-0 upper endpoints for residual and Ward-identity bounds (safe for overlapping arb balls)
+    max_residual_ub = arb_upper_str(max(r.upper() for r in cert["res"]), 3)
+    for r in cert["res"]:
+        assert arb(max_residual_ub) >= r.upper()
+    ward_max_abs = max(abs(ward_x_Vp).upper(), abs(ward_cub_Vp).upper(), abs(ward_Vp_Vp).upper())
+    ward_max_abs_ub = arb_upper_str(ward_max_abs, 3)
+    for w_res in (ward_x_Vp, ward_cub_Vp, ward_Vp_Vp):
+        assert arb(ward_max_abs_ub) >= abs(w_res).upper()
 
     return {
         "g": g_a.mid().str(6, more=True).split()[0].strip("[]"),
         "T": T_str,
         "L_certified_levels": L,
         "continuation_steps": cert["n_steps"],
-        "max_residual_ub": arb_upper_str(max(cert["res"]), 3),
-        "max_chi_rad_ub": arb_upper_str(arb(max_rad), 3),
+        "max_residual_ub": max_residual_ub,
+        "max_chi_rad_ub": max_chi_rad_ub,
         "E0": outward_interval(E_b[0], 10),
         "gap1": outward_interval(gap1, 10),
         "x2_avg": outward_interval(x2_avg, 10),
@@ -920,7 +994,7 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
         "diag_over_kubo_x2_c05": outward_interval(chi_x2_d / chi_x2_k, 6),
         "chi_both_km05": outward_interval(chi_both, 10),
         "A01_sq_cub_km05": outward_interval(a01_cub_sq, 10),
-        "ward_max_abs_ub": arb_upper_str(max(abs(ward_x_Vp), abs(ward_cub_Vp), abs(ward_Vp_Vp)), 3),
+        "ward_max_abs_ub": ward_max_abs_ub,
     }
 
 
