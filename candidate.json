@@ -191,6 +191,15 @@
           ]
         }
       },
+      "theorem_1_log_potential_check": {
+        "T2_partial_sum_M2000_exceeds_harm_lb": true,
+        "dirichlet_domain": "[0, n]",
+        "dirichlet_sympy_verified_up_to_n": 4,
+        "diverges_for": "T >= 2 (beta <= 1/2)",
+        "fd_min_margin_n1_to_8": "5.018443",
+        "min_max_upper_bound": "pi^2/2 + log(1 + n^2)",
+        "potential": "log(1+x^2)"
+      },
       "universal_harmonic_floors": {
         "chi1_T0": "0",
         "chi1_Tinf_limit": "1/3",
@@ -198,6 +207,59 @@
         "chi_cub_Tinf_limit": "2/5"
       }
     },
+    "theorem_1_quartic_checks": [
+      {
+        "g": "0.200000",
+        "ratio_strictly_increasing_on_grid": true,
+        "wronskian_min_on_grid_lb": "7.99e-6",
+        "x2_00": [
+          "0.4458223582",
+          "0.4458223583"
+        ],
+        "x2_11": [
+          "1.2638921176",
+          "1.2638921177"
+        ],
+        "x2_11_minus_00": [
+          "0.8180697594",
+          "0.8180697595"
+        ]
+      },
+      {
+        "g": "0.500000",
+        "ratio_strictly_increasing_on_grid": true,
+        "wronskian_min_on_grid_lb": "5.65e-7",
+        "x2_00": [
+          "0.3997023737",
+          "0.3997023738"
+        ],
+        "x2_11": [
+          "1.0961691216",
+          "1.0961691217"
+        ],
+        "x2_11_minus_00": [
+          "0.6964667479",
+          "0.6964667480"
+        ]
+      },
+      {
+        "g": "1.00000",
+        "ratio_strictly_increasing_on_grid": true,
+        "wronskian_min_on_grid_lb": "2.05e-8",
+        "x2_00": [
+          "0.3548402511",
+          "0.3548402512"
+        ],
+        "x2_11": [
+          "0.9494277309",
+          "0.9494277310"
+        ],
+        "x2_11_minus_00": [
+          "0.5945874797",
+          "0.5945874798"
+        ]
+      }
+    ],
     "certified_benchmarks_L2_R": [
       {
         "A01_sq_cub_km05": [
@@ -1267,8 +1329,8 @@
     "verify_sh_exit": 0,
     "summary_status": "PASS",
     "byte_identical_determinism": "PASS",
-    "strict_nondegenerate_outward_intervals": 221,
-    "tamper_tests_rejected": 8,
+    "strict_nondegenerate_outward_intervals": 230,
+    "tamper_tests_rejected": 12,
     "total_rows_audited": 6144,
     "max_parity_a01_diff": "1.164e-13",
     "max_parity_quad_diff": "2.328e-13",

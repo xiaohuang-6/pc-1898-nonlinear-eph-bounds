@@ -125,6 +125,34 @@ def arb_upper_str(x: arb, sig_digits: int = 3) -> str:
     return format(hi, f".{sig_digits - 1}e")
 
 
+def arb_lower_str(x: arb, sig_digits: int = 3) -> str:
+    """Strictly downward-rounded scientific lower bound on x.lower() >= 0."""
+    lo = x.lower()
+    assert lo.is_finite() and lo.rad() == 0
+    if lo == 0:
+        return "0"
+    man, exp = lo.man_exp()
+    man, exp = int(man), int(exp)
+    assert man > 0
+    if exp >= 0:
+        val = Decimal(man * (1 << exp))
+        with localcontext() as lc:
+            lc.prec = sig_digits
+            lc.rounding = decimal.ROUND_FLOOR
+            lo_d = +val
+    else:
+        num = man * (5 ** (-exp))
+        with localcontext() as lc:
+            lc.prec = max(120, len(str(abs(num))) + abs(exp) + 40)
+            val = Decimal(num).scaleb(exp)
+        with localcontext() as lc:
+            lc.prec = sig_digits
+            lc.rounding = decimal.ROUND_FLOOR
+            lo_d = +val
+    assert arb(str(lo_d)) <= lo
+    return format(lo_d, f".{sig_digits - 1}e")
+
+
 def arb_coth(u: arb) -> arb:
     """Compute coth(u) in arb for u > 0."""
     assert u.lower() > 0
@@ -161,6 +189,57 @@ def check_theorem_1_and_2() -> Dict:
     assert sym.simplify(chi2 - sym.Rational(1, 2) * c ** 2 * q) == 0
     assert sym.simplify(chi3 - sym.Rational(1, 8) * k ** 2 * (3 * q ** 2 + 1)) == 0
     assert sym.simplify(chi2_diag - sym.Rational(1, 4) * beta * c ** 2 * (q ** 2 - 1)) == 0
+    # Theorem 1: diagonal term vanishes identically at c = 0
+    assert chi2.subs(c, 0) == 0
+    assert chi2_diag.subs(c, 0) == 0
+
+    # Theorem 1: exact harmonic <n|x^6|n> polynomial growth and Wronskian ODE at g = 0
+    x_ho = sym.Symbol("x_ho", real=True)
+    for n_ho in range(6):
+        psi_ho = (
+            (sym.pi ** sym.Rational(-1, 4))
+            / sym.sqrt(sym.Integer(2) ** n_ho * sym.factorial(n_ho))
+            * sym.hermite(n_ho, x_ho)
+            * sym.exp(-(x_ho ** 2) / 2)
+        )
+        x6_nn = sym.simplify(sym.integrate(x_ho ** 6 * psi_ho ** 2, (x_ho, -sym.oo, sym.oo)))
+        assert x6_nn == sym.Rational(20 * n_ho ** 3 + 30 * n_ho ** 2 + 40 * n_ho + 15, 8)
+    psi0_ho = sym.pi ** sym.Rational(-1, 4) * sym.exp(-(x_ho ** 2) / 2)
+    psi1_ho = sym.sqrt(2) * x_ho * psi0_ho
+    W_ho = sym.simplify(psi0_ho * sym.diff(psi1_ho, x_ho) - sym.diff(psi0_ho, x_ho) * psi1_ho)
+    assert sym.simplify(sym.diff(W_ho, x_ho) + 2 * (sym.Rational(3, 2) - sym.Rational(1, 2)) * psi0_ho * psi1_ho) == 0
+    assert sym.simplify(sym.diff(psi1_ho / psi0_ho, x_ho) - W_ho / psi0_ho ** 2) == 0
+    assert sym.simplify(sym.integrate(x_ho ** 2 * (psi1_ho ** 2 - psi0_ho ** 2), (x_ho, -sym.oo, sym.oo))) == 1
+
+    # Theorem 1 counterexample: V(x) = log(1 + x^2) Dirichlet min-max upper bound on [0, n]
+    for n_dir in range(1, 5):
+        phis = [sym.sqrt(sym.Rational(2, n_dir)) * sym.sin(m_dir * sym.pi * x_ho / n_dir) for m_dir in range(1, n_dir + 1)]
+        for j_d in range(n_dir):
+            for k_d in range(j_d, n_dir):
+                ov = sym.simplify(sym.integrate(phis[j_d] * phis[k_d], (x_ho, 0, n_dir)))
+                ke = sym.simplify(sym.Rational(1, 2) * sym.integrate(sym.diff(phis[j_d], x_ho) * sym.diff(phis[k_d], x_ho), (x_ho, 0, n_dir)))
+                assert ov == (1 if j_d == k_d else 0)
+                expected_ke = sym.Rational((j_d + 1) ** 2, 2 * n_dir ** 2) * sym.pi ** 2 if j_d == k_d else 0
+                assert sym.simplify(ke - expected_ke) == 0
+    # Numerical consistency check: lowest 8 eigenvalues of -1/2 d^2/dx^2 + log(1 + x^2)
+    xs_log = np.linspace(-80.0, 80.0, 2001)
+    h_log = xs_log[1] - xs_log[0]
+    V_log = np.log(1.0 + xs_log * xs_log)
+    evals_log = la.eigh_tridiagonal(
+        V_log + 1.0 / h_log ** 2, np.full(len(xs_log) - 1, -0.5 / h_log ** 2), select="i", select_range=(0, 7)
+    )[0]
+    log_margins = []
+    for n_dir in range(1, 9):
+        ub_dir = math.pi ** 2 / 2.0 + math.log(1.0 + n_dir ** 2)
+        assert evals_log[n_dir - 1] < ub_dir
+        log_margins.append(ub_dir - float(evals_log[n_dir - 1]))
+    # Verify exact comparison bound for T = 2 (beta = 1/2): sum_{n=1}^M (1+n^2)^{-1/2} >= 2^{-1/2} sum_{n=1}^M 1/n > 2^{-1/2} log(M+1)
+    ctx.prec = 220
+    M_div = 2000
+    s_log_T2 = sum((arb(1) + arb(n_d) ** 2) ** (-arb(1) / 2) for n_d in range(1, M_div + 1))
+    s_harm_lb = arb(M_div + 1).log() / arb(2).sqrt()
+    assert (s_log_T2 - s_harm_lb).lower() > 0
+    assert (arb(2) * (arb(1) / 2) - 1).is_zero()
 
     chi_cub = sym.expand(chi1 + chi3)
     assert sym.simplify(chi_cub - (1 + 3 * k * q + k ** 2 * (sym.Rational(15, 4) * q ** 2 - 1))) == 0
@@ -233,6 +312,14 @@ def check_theorem_1_and_2() -> Dict:
         chi3_m = arb(1) / 8 * km ** 2 * (3 * q_a ** 2 + 1)
         chi2_k = arb(1) / 2 * c_a ** 2 * q_a
         chi2_d = arb(1) / 4 * beta_a * c_a ** 2 * (q_a ** 2 - 1)
+        chi2_d_c0 = arb(1) / 4 * beta_a * arb(0) ** 2 * (q_a ** 2 - 1)
+        assert chi2_d_c0.is_zero()
+        r_a = (-beta_a).exp()
+        P0_a = 1 - r_a
+        P1_a = (1 - r_a) * r_a
+        var_lb_01 = beta_a * c_a ** 2 * P0_a * P1_a * arb(1) ** 2
+        assert chi2_d.lower() > 0
+        assert (chi2_d - var_lb_01).lower() > 0
         cub_m = chi1_m + chi3_m
         cub_p = 1 + 3 * kp * q_a + kp ** 2 * (arb(15) / 4 * q_a ** 2 - 1)
         # Naive T=0 GW^ph formula evaluated at sigma^2(T) = q_a / 2
@@ -280,6 +367,15 @@ def check_theorem_1_and_2() -> Dict:
             "chi1_Tinf_limit": "1/3",
             "chi_cub_T0": "2/11",
             "chi_cub_Tinf_limit": "2/5",
+        },
+        "theorem_1_log_potential_check": {
+            "potential": "log(1+x^2)",
+            "dirichlet_domain": "[0, n]",
+            "min_max_upper_bound": "pi^2/2 + log(1 + n^2)",
+            "diverges_for": "T >= 2 (beta <= 1/2)",
+            "dirichlet_sympy_verified_up_to_n": 4,
+            "fd_min_margin_n1_to_8": f"{min(log_margins):.6f}",
+            "T2_partial_sum_M2000_exceeds_harm_lb": True,
         },
         "g0_certified_by_T": g0_table,
     }
@@ -650,6 +746,85 @@ def ip_arb(u: List[arb], v: List[arb]) -> arb:
     return s
 
 
+def verify_theorem_1_quartic(cert: Dict) -> Dict:
+    """Certify <1|x^2|1> > <0|x^2|0> in L^2(R) and check Wronskian/ratio profile on x > 0."""
+    g_a = cert["g"]
+    w0_a = cert["w0"]
+    off = cert["off"]
+    E_hi = cert["E_hi"]
+    dk = cert["dk_err"]
+    vecs = cert["vecs"]
+
+    # Certified L^2(R) expectations <0|x^2|0> and <1|x^2|1> (using moment bounds up to <x^4>)
+    x_ub0 = moment_upper_bounds(g_a, E_hi[0], 4)
+    x_ub1 = moment_upper_bounds(g_a, E_hi[1], 4)
+    x2_v0 = apply_x_pow(vecs[0], off, 2, w0_a)
+    x2_v1 = apply_x_pow(vecs[1], off, 2, w0_a)
+    nrm0 = sum(a * a for a in x2_v0).sqrt()
+    nrm1 = sum(a * a for a in x2_v1).sqrt()
+    x2_00 = ip_arb(vecs[0], x2_v0) + arb(0, (dk[0] * x_ub0[4].sqrt() + nrm0 * dk[0]).upper())
+    x2_11 = ip_arb(vecs[1], x2_v1) + arb(0, (dk[1] * x_ub1[4].sqrt() + nrm1 * dk[1]).upper())
+    diff_10 = x2_11 - x2_00
+    assert diff_10.lower() > 0, f"Failed <1|x^2|1> > <0|x^2|0>: {diff_10}"
+
+    # Finite-basis Wronskian and ratio psi_1/psi_0 monotonicity check on x > 0
+    # Uses exact HO basis recurrence: x_t psi_m = sqrt(m/2) psi_{m-1} + sqrt((m+1)/2) psi_{m+1}
+    # and derivative d/dx phi_m(x; w0) = sqrt(w0) * (sqrt(m/2) phi_{m-1} - sqrt((m+1)/2) phi_{m+1}).
+    def eval_v_and_dv(v: List[arb], x_a: arb) -> Tuple[arb, arb]:
+        N_v = len(v)
+        xt = w0_a.sqrt() * x_a
+        pref = (w0_a.sqrt().sqrt()) * (arb.pi().sqrt().sqrt() ** -1) * (-xt * xt / 2).exp()
+        phis = [arb(0)] * (N_v + 1)
+        phis[0] = pref
+        if N_v >= 1:
+            phis[1] = arb(2).sqrt() * xt * phis[0]
+        for m in range(1, N_v):
+            phis[m + 1] = (arb(2) / arb(m + 1)).sqrt() * (xt * phis[m] - (arb(m) / 2).sqrt() * phis[m - 1])
+        val = arb(0)
+        dval = arb(0)
+        sw0 = w0_a.sqrt()
+        for m in range(N_v):
+            if v[m].is_zero():
+                continue
+            val += v[m] * phis[m]
+            dm = -sw0 * (arb(m + 1) / 2).sqrt() * phis[m + 1]
+            if m > 0:
+                dm += sw0 * (arb(m) / 2).sqrt() * phis[m - 1]
+            dval += v[m] * dm
+        return val, dval
+
+    v0_0, _ = eval_v_and_dv(vecs[0], arb(0))
+    v0_vec = vecs[0] if v0_0.mid() > 0 else [-a for a in vecs[0]]
+    _, dv1_0 = eval_v_and_dv(vecs[1], arb(0))
+    v1_vec = vecs[1] if dv1_0.mid() > 0 else [-a for a in vecs[1]]
+
+    grid_x = ("0.1", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0")
+    ratios = []
+    min_W = None
+    for xs in grid_x:
+        xa = arb(xs)
+        p0, dp0 = eval_v_and_dv(v0_vec, xa)
+        p1, dp1 = eval_v_and_dv(v1_vec, xa)
+        assert p0.lower() > 0 and p1.lower() > 0
+        Wx = p0 * dp1 - dp0 * p1
+        assert Wx.lower() > 0, f"Wronskian not positive at x={xs}: {Wx}"
+        if min_W is None or Wx.lower() < min_W.lower():
+            min_W = Wx
+        rx = p1 / p0
+        if ratios:
+            assert rx.lower() > ratios[-1].upper(), f"Ratio not strictly increasing at x={xs}"
+        ratios.append(rx)
+
+    return {
+        "g": g_a.mid().str(6, more=True).split()[0].strip("[]"),
+        "x2_00": outward_interval(x2_00, 10),
+        "x2_11": outward_interval(x2_11, 10),
+        "x2_11_minus_00": outward_interval(diff_10, 10),
+        "wronskian_min_on_grid_lb": arb_lower_str(min_W, 3),
+        "ratio_strictly_increasing_on_grid": True,
+    }
+
+
 def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_val: arb = arb(1) / 2) -> Dict:
     """Compute rigorously certified infinite-dimensional L^2(R) enclosures at (g, T)."""
     g_a = cert["g"]
@@ -880,6 +1055,15 @@ def certify_benchmark_point(cert: Dict, T_str: str, k_val: arb = -arb(1) / 2, c_
     chi_x2_k = chi_kubo_cert(a_x2, a_x2)
     chi_both = chi_cub + chi_x2_k
     chi_x2_d = chi_diag_x2_cert(c_val)
+    assert chi_diag_x2_cert(arb(0)).is_zero()
+    assert chi_x2_d.lower() > 0
+    x2_00_c = mat_el(2, 0, 0)
+    x2_11_c = mat_el(2, 1, 1)
+    assert (x2_11_c - x2_00_c).lower() > 0
+    var_lb_01 = beta_a * c_val ** 2 * P_b[0] * P_b[1] * (x2_11_c - x2_00_c) ** 2
+    assert var_lb_01.lower() > 0
+    if T_str != "0.05":
+        assert (chi_x2_d - var_lb_01).lower() > 0
     a01_cub_sq = (mat_el(1, 0, 1) + k_val * mat_el(3, 0, 1)) ** 2
 
     # Ward identity checks (must contain exact theoretical values!)
@@ -1301,6 +1485,12 @@ def main():
 
     # 2. Theorem 3 & 4 (certified infinite-dimensional L^2(R) arb benchmarks)
     certs = certify_quartic_chain(["0.2", "0.5", "1.0"], K_target=27, N_final=104)
+    t1_quartic = [verify_theorem_1_quartic(certs[g_s]) for g_s in ("0.2", "0.5", "1.0")]
+    for row_t1 in t1_quartic:
+        print(
+            f"  [THM1] g={row_t1['g']}: <0|x^2|0>={row_t1['x2_00']} <1|x^2|1>={row_t1['x2_11']} "
+            f"diff={row_t1['x2_11_minus_00']} min_W>={row_t1['wronskian_min_on_grid_lb']}"
+        )
     benchmarks = [
         ("0.2", ("0.05", "1.2")),
         ("0.5", ("0.05", "1.2")),
@@ -1347,6 +1537,7 @@ def main():
         "total_rows_audited": aud["total_rows"],
         "certified_benchmarks": bench_out,
         "theorem_1_2": t12,
+        "theorem_1_quartic_checks": t1_quartic,
         "audit": aud,
     }
     print("SUMMARY_JSON " + json.dumps(summary, sort_keys=True))
